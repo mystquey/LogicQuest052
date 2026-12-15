@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LogicQuest — The Discrete Realms</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+ <div class="brand"><span class="sigil">✦</span><div><b>LOGICQUEST</b><small>THE DISCRETE REALMS</small></div></div>
+ <div class="stats"><span>✧ <b id="xp">0</b> XP</span><span>♥ <b id="hp">5</b></span><span>◆ <b id="coins">0</b></span><span>🏆 <b id="progress">0/6</b></span></div>
+</header>
+<main>
+ <section class="intro" id="intro">
+  <div class="eyebrow">AN RPG LEARNING ADVENTURE</div>
+  <h1>Setiap gerbang punya <em>logika.</em></h1>
+  <p>Jelajahi enam realm, hindari rintangan, kumpulkan artefak, dan pecahkan tantangan Matematika Diskrit untuk memulihkan inti dunia.</p>
+  <div class="character-picker">
+   <div class="picker-title">PILIH KARAKTER</div>
+   <div class="character-options">
+    <button class="character-option" data-gender="male"><span class="portrait male-portrait">♂</span><b>LAKI-LAKI</b><small>Explorer</small></button>
+    <button class="character-option" data-gender="female"><span class="portrait female-portrait">♀</span><b>PEREMPUAN</b><small>Explorer</small></button>
+   </div>
+  </div>
+  <div class="intro-actions"><button id="play">MULAI PETUALANGAN →</button><button class="ghost" id="continue">LANJUTKAN</button></div>
+  <div class="feature-row"><span>⚔ 6 REALM</span><span>⌁ 18 CHALLENGE</span><span>◈ MULTI-TYPE PUZZLES</span><span>▣ SAVE PROGRESS</span></div>
+ </section>
+ <section id="game" class="hidden">
+  <div class="gamehead">
+   <div><small id="realmNo">REALM 01</small><h2 id="realmName">Whispering Woods</h2><p id="objective">Temukan penjaga hutan.</p></div>
+   <div class="game-actions">
+    <button id="journalBtn" class="ghost">📜 JURNAL</button>
+    <button id="saveGame" class="ghost">💾 SIMPAN GAME</button>
+    <button id="reset" class="ghost">RESET DATA</button>
+   </div>
+  </div>
+  <div class="layout">
+   <div class="playfield">
+    <canvas id="world" width="800" height="512" aria-label="Area permainan"></canvas>
+    <div class="canvas-hint"><span>WASD / ← ↑ ↓ → bergerak</span><span>E interaksi</span><span>SPACE dash</span></div>
+    <div class="mobilepad">
+     <button data-dir="up">▲</button>
+     <div><button data-dir="left">◀</button><button data-dir="down">▼</button><button data-dir="right">▶</button></div>
+     <button id="mobileDash" class="mobile-control" aria-label="Dash">⚡ DASH</button>
+     <button id="mobileInteract">E</button>
+    </div>
+   </div>
+   <aside>
+    <div class="sidecard"><div class="side-title">QUEST LOG <span>✧</span></div><div id="questList"></div></div>
+    <div class="sidecard"><div class="side-title">INVENTORY <span>◈</span></div><div id="inventory" class="inventory">Belum ada artefak.</div></div>
+    <div class="sidecard"><div class="side-title">EXPLORER RANK</div><div id="rank" class="rank">NOVICE THINKER</div><div class="meter"><i id="meter"></i></div><small id="rankHint">Kumpulkan XP untuk naik peringkat.</small></div>
+    <div class="sidecard mini-map"><div class="side-title">WORLD MAP</div><div id="mapList"></div></div>
+   </aside>
+  </div>
+ </section>
+ <section id="ending" class="ending hidden"><div class="crown">✧</div><div class="eyebrow">THE CORE IS RESTORED</div><h1>LOGIC MASTER</h1><p id="finalText"></p><button id="replay">MAIN LAGI</button></section>
+</main>
+<div id="modal" class="shade hidden"><div class="modalbox"><button class="close" id="close">×</button><div id="modalContent"></div></div></div>
+<div id="toast" class="toast"></div>
+<footer>LOGICQUEST · LEARN · THINK · EXPLORE · 2026</footer>
+<script src="js/questions.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
